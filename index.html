@@ -1,0 +1,123 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0b1020">
+  <title>NOVA | Accesibilidad digital</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main id="app">
+    <section class="welcome">
+      <div class="logo">N</div>
+      <span class="eyebrow">PLATAFORMA DE ACCESIBILIDAD DIGITAL</span>
+      <h1>Bienvenido a <span>NOVA</span></h1>
+      <p class="intro">
+        Una nueva forma de interactuar con la tecnología.
+        Elige cómo deseas controlar tu experiencia.
+      </p>
+
+      <div class="methods">
+        <button class="method" onclick="selectMode('voice')">
+          <span class="method-icon">🎙</span>
+          <strong>Control por voz</strong>
+          <small>Habla para navegar, escribir y comunicarte.</small>
+        </button>
+
+        <button class="method" onclick="selectMode('head')">
+          <span class="method-icon">◎</span>
+          <strong>Control por cabeza</strong>
+          <small>Utiliza movimientos de cabeza para seleccionar.</small>
+        </button>
+
+        <button class="method" onclick="selectMode('eye')">
+          <span class="method-icon">◉</span>
+          <strong>Control por mirada</strong>
+          <small>Selecciona elementos mediante la mirada.</small>
+        </button>
+
+        <button class="method combined" onclick="selectMode('combined')">
+          <span class="method-icon">✦</span>
+          <strong>Combinar métodos</strong>
+          <small>Configura varias formas de interacción.</small>
+        </button>
+      </div>
+
+      <div class="setup-note">
+        <strong>Configuración inicial</strong>
+        <p>
+          La primera autorización del micrófono o la cámara puede
+          requerir una confirmación. Si no puedes realizarla,
+          una persona de apoyo puede ayudarte a configurar el acceso.
+        </p>
+      </div>
+    </section>
+
+    <section id="workspace" class="workspace hidden">
+      <header class="topbar">
+        <div class="brand-small">
+          <div class="logo small-logo">N</div>
+          <div><strong>NOVA</strong><small>ACCESIBILIDAD DIGITAL</small></div>
+        </div>
+        <button class="secondary" onclick="changeMode()">Cambiar método</button>
+      </header>
+
+      <div class="welcome-panel">
+        <span class="eyebrow">PANEL PRINCIPAL</span>
+        <h1>Tu espacio digital, a tu manera.</h1>
+        <p id="active-mode">Método seleccionado</p>
+        <div class="mode-status" id="mode-status">
+          Configura tu método de interacción para comenzar.
+        </div>
+      </div>
+
+      <h2 class="section-title">Herramientas de NOVA</h2>
+
+      <div class="tools">
+        <article class="tool">
+          <span>🎙</span>
+          <h3>Asistente de voz</h3>
+          <p>Dictado y comandos hablados.</p>
+          <button onclick="openTool('voice')">Abrir</button>
+        </article>
+        <article class="tool">
+          <span>⌨</span>
+          <h3>Teclado accesible</h3>
+          <p>Escritura mediante métodos alternativos.</p>
+          <button onclick="openTool('keyboard')">Abrir</button>
+        </article>
+        <article class="tool">
+          <span>◎</span>
+          <h3>Control de cabeza</h3>
+          <p>Exploración y selección visual.</p>
+          <button onclick="openTool('head')">Abrir</button>
+        </article>
+        <article class="tool">
+          <span>◉</span>
+          <h3>Control ocular</h3>
+          <p>Interacción mediante seguimiento de mirada.</p>
+          <button onclick="openTool('eye')">Abrir</button>
+        </article>
+        <article class="tool">
+          <span>✉</span>
+          <h3>Comunicación</h3>
+          <p>Mensajes y voz sintetizada.</p>
+          <button onclick="openTool('communication')">Abrir</button>
+        </article>
+        <article class="tool">
+          <span>⚙</span>
+          <h3>Configuración</h3>
+          <p>Preferencias y accesibilidad.</p>
+          <button onclick="openTool('settings')">Abrir</button>
+        </article>
+      </div>
+
+      <section id="tool-panel" class="tool-panel hidden"></section>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
